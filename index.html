@@ -30,12 +30,12 @@ footer{padding:20px max(22px,calc(50vw - 340px)) 30px;color:var(--soft);font-siz
 const b64=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)),get=()=>{for(const s of ['localStorage','sessionStorage'])try{const k=window[s].getItem('arbolK');if(k)return k}catch(e){}return null};
 const llave=k=>crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']);
 const abre=async(k,n)=>{const r=await fetch('datos/'+n,{cache:'no-cache'});if(!r.ok)throw Error('red');const b=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))};
-const $=i=>document.getElementById(i),limpia=s=>(s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/[a-z0-9]+/g)||[]).join(' ');
-const prueba=async k=>{await abre(await llave(k),'c639d0d04b330d79fea18012')},dentro=()=>location.replace('arbol.html');
+const $=i=>document.getElementById(i),limpia=s=>(s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/[a-z0-9]+/g)||[]).filter(w=>w!='y').sort().join(' ');
+const prueba=async k=>{await abre(await llave(k),'aac110b81b598669a87ffa89')},dentro=()=>location.replace('arbol.html');
 const fuera=()=>{for(const s of ['localStorage','sessionStorage'])try{window[s].removeItem('arbolK')}catch(e){}$('f').hidden=false;$('c').value='';$('c').focus()};
 $('f').onsubmit=async e=>{e.preventDefault();const t=limpia($('c').value);if(!t){$('e').textContent='Escribe la clave.';return}
 $('e').textContent='';$('ok').disabled=true;$('ok').textContent='Abriendo…';
-try{const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(t),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64('UQBv0+mWyTrHox2l35KZ9w=='),iterations:1000000},m,256),k=btoa(String.fromCharCode(...new Uint8Array(b)));
+try{const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(t),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64('FnJwYBrliCo4WsUwscl/iw=='),iterations:1000000},m,256),k=btoa(String.fromCharCode(...new Uint8Array(b)));
 await prueba(k);try{window[$('r').checked?'localStorage':'sessionStorage'].setItem('arbolK',k)}catch(_){sessionStorage.setItem('arbolK',k)}
 let ir=null;try{ir=sessionStorage.getItem('arbolIr');sessionStorage.removeItem('arbolIr')}catch(_){}
 if(ir&&/^arbol\.html(#[\w\/-]*)?$/.test(ir))location.replace(ir);else dentro()}
