@@ -1,12 +1,3 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
-<title>Nuestro árbol familiar</title><style>:root{color-scheme:light dark}body{font:18px/1.5 Calibri,sans-serif;padding:40px;text-align:center}</style></head><body><p id="m">Abriendo…</p>
-<script>
-const b64=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)),get=()=>{for(const s of ['localStorage','sessionStorage'])try{const k=window[s].getItem('arbolK');if(k)return k}catch(e){}return null};
-const llave=k=>crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']);
-const abre=async(k,n)=>{const r=await fetch('datos/'+n,{cache:'no-cache'});if(!r.ok)throw Error('red');const b=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))};
-(async()=>{const k=get();if(!k){try{sessionStorage.setItem('arbolIr','documentos.html'+location.hash)}catch(e){}return location.replace('./')}
-try{const t=new TextDecoder().decode(await abre(await llave(k),'4003cb23f4bb39f5643cc6b3'));document.open();document.write(t);document.close()}
-catch(e){if(e.message=='red'||e instanceof TypeError){document.getElementById('m').textContent='No se ha podido cargar. Comprueba la conexión y vuelve a intentarlo.';return}
-for(const s of [localStorage,sessionStorage])try{s.removeItem('arbolK')}catch(_){}location.replace('./')}})();
-</script></body></html>
+<title>Nuestro árbol familiar</title></head><body><script>location.replace('arbol.html'+(location.hash.length>1?location.hash:'#documentos'))</script></body></html>

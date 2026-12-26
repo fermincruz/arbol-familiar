@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
-<title>Nuestro árbol familiar</title><style>:root{color-scheme:light dark}body{font:18px/1.5 Calibri,sans-serif;padding:40px;text-align:center}</style></head><body><p id="m">Abriendo…</p>
+<title>Nuestro árbol familiar</title><style>body{margin:0;font:19px/1.5 Calibri,sans-serif;background:#1f3347;color:#f4f1ea;display:grid;place-items:center;min-height:100vh;text-align:center;padding:20px}</style></head><body><p id="m">Abriendo el árbol…</p>
 <script>
 const b64=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)),get=()=>{for(const s of ['localStorage','sessionStorage'])try{const k=window[s].getItem('arbolK');if(k)return k}catch(e){}return null};
 const llave=k=>crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']);
